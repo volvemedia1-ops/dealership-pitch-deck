@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Credit Builder Flow — Dealership Presentation V4.1</title>
+<title>Credit Builder Flow — Dealership Presentation V4.3</title>
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2300d4aa' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2300d4aa'/%3E%3C/svg%3E">
@@ -948,12 +948,215 @@
     color: #00d4aa !important;
   }
 
+  /* ── V4.3 Visual-First Enhancements ── */
+  .s2-math-wide {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 36px;
+    gap: 20px;
+  }
+
+  .s2-math-wide .math-inputs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 10px;
+  }
+
+  .s2-math-wide .math-kpi-val {
+    font-size: clamp(24px, 2.3vw, 32px);
+  }
+
+  .vis-card {
+    align-items: center;
+    text-align: center;
+    padding: 32px 24px;
+    gap: 16px;
+  }
+
+  .vis-icon-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+  }
+
+  .vis-icon-box.emerald { background: rgba(0, 212, 170, 0.12); border-color: var(--emerald-border); color: var(--emerald); }
+  .vis-icon-box.blue { background: rgba(96, 165, 250, 0.12); border-color: var(--blue-border); color: var(--blue); }
+  .vis-icon-box.amber { background: rgba(255, 165, 2, 0.12); border-color: var(--amber-border); color: var(--amber); }
+  .vis-icon-box.red { background: rgba(255, 71, 87, 0.12); border-color: var(--red-border); color: var(--red); }
+
+  .vis-stat-hero {
+    font-size: clamp(32px, 3vw, 44px);
+    font-weight: 900;
+    line-height: 1.08;
+    letter-spacing: -0.5px;
+  }
+
+  .vis-cue {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-body);
+    line-height: 1.4;
+  }
+
+  .vis-pills {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .vis-pills li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .vis-pills.red li::before { content: "✕"; color: var(--red); font-weight: 900; font-size: 16px; }
+  .vis-pills.emerald li::before { content: "✓"; color: var(--emerald); font-weight: 900; font-size: 16px; }
+
+  .vis-pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    max-width: 1180px;
+  }
+
+  .vis-pipeline .card {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .vis-pipe-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--emerald);
+    font-size: 28px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  .vis-tag-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  .vis-tag-item {
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-body);
+  }
+
+  .s18-pricing-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .s18-tier-box {
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: var(--emerald-bg);
+    border: 1px solid var(--emerald-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .s18-tier-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-body);
+  }
+
+  .s18-tier-val {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--emerald);
+    white-space: nowrap;
+  }
+
+  .s18-zero-strip {
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.3px;
+  }
+
+  .s18-benefit-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+
+  .s18-benefit-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 212, 170, 0.12);
+    color: var(--emerald);
+    flex-shrink: 0;
+  }
+
+  .s18-benefit-text {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .s18-benefit-text span {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
   @media (max-width: 960px) {
     .custom-slide { padding: 24px 22px 84px; }
-    .s2-frame, .grid-2, .grid-3, .s11-pods-row, .s16-grid, .s14-grid {
+    .s2-frame, .grid-2, .grid-3, .s11-pods-row, .s16-grid, .s14-grid, .s2-math-wide .math-inputs {
       grid-template-columns: 1fr;
     }
-    .key-hint { display: none; }
+    .vis-pipeline { flex-direction: column; }
+    .vis-pipe-arrow { transform: rotate(90deg); }
     .nav-bar { padding: 0 16px; }
   }
 
@@ -977,79 +1180,47 @@
     <img src="slides_img/slide_1.png" class="slide-img" alt="Credit Builder Flow Presentation Cover">
   </div>
 
-  <!-- SLIDE 2: Performance-Based Partnership & Destination Math (Moved before Introduction) -->
-  <div class="slide" data-slide="2" data-title="Commercials & Live Destination Math">
+  <!-- SLIDE 2: ROI Calculations (Expanded Single Green Block) -->
+  <div class="slide" data-slide="2" data-title="ROI Calculations">
     <div class="custom-slide">
-      <div class="slide-header" style="margin-bottom: 18px;">
-        <span class="slide-kicker">COMMERCIAL STRUCTURE &amp; DESTINATION MATH</span>
-        <h1 class="slide-title underline-title" style="margin-bottom: 6px;">PERFORMANCE-BASED PARTNERSHIP</h1>
+      <div class="slide-header" style="margin-bottom: 24px;">
+        <h1 class="slide-title underline-title" style="margin-bottom: 6px;">ROI CALCULATIONS</h1>
       </div>
 
-      <div class="s16-grid">
-        <!-- Left Column: Pricing Structure -->
-        <div class="card">
-          <div class="s16-col-title">Pricing Structure:</div>
-          <ul class="check-list dot" style="gap: 16px;">
-            <li>
-              <strong>Vehicles Under R130,000:</strong><br>
-              <span style="color: var(--emerald); font-size: 19px; font-weight: 800;">R6,000 flat</span> handling fee upon successful delivery.
-            </li>
-            <li>
-              <strong>Vehicles R130,000 and Above:</strong><br>
-              <span style="color: var(--emerald); font-size: 19px; font-weight: 800;">5.0% of vehicle retail price</span> upon successfully funded delivery.
-            </li>
-            <li>
-              <strong>R0 Upfront Cost · R0 Monthly Retainers · R0 Tech Fees.</strong>
-            </li>
-            <li>
-              <strong>Pure Contingency:</strong> Payable ONLY once the vehicle is delivered and funded by the bank.
-            </li>
-            <li>
-              <strong>Zero Risk Guarantee:</strong> If the buyer does not take delivery from your floor, you owe us <strong>R0</strong>.
-            </li>
-          </ul>
+      <div class="card emerald s2-math-wide">
+        <div class="s16-col-title" style="margin-bottom: 6px;">Your Floor's Math:</div>
+
+        <div class="math-inputs">
+          <div class="math-field">
+            <label for="calc-apps">Monthly Apps</label>
+            <input type="number" id="calc-apps" value="50" min="5" step="5">
+          </div>
+          <div class="math-field">
+            <label for="calc-decline">Decline Rate (%)</label>
+            <input type="number" id="calc-decline" value="50" min="5" max="95" step="5">
+          </div>
+          <div class="math-field">
+            <label for="calc-margin">Avg Gross / Deal (R)</label>
+            <input type="number" id="calc-margin" value="20000" min="5000" step="1000">
+          </div>
+          <div class="math-field">
+            <label for="calc-recovered">Recovered Deals / Mo</label>
+            <input type="number" id="calc-recovered" value="5" min="1" max="50" step="1">
+          </div>
         </div>
 
-        <!-- Right Column: Live Destination Math -->
-        <div class="card emerald">
-          <div class="s16-col-title" style="margin-bottom: 12px;">Your Floor's Destination Math:</div>
-
-          <div class="math-inputs">
-            <div class="math-field">
-              <label for="calc-apps">Monthly Apps</label>
-              <input type="number" id="calc-apps" value="50" min="5" step="5">
-            </div>
-            <div class="math-field">
-              <label for="calc-decline">Decline Rate (%)</label>
-              <input type="number" id="calc-decline" value="50" min="5" max="95" step="5">
-            </div>
-            <div class="math-field">
-              <label for="calc-margin">Avg Gross / Deal (R)</label>
-              <input type="number" id="calc-margin" value="20000" min="5000" step="1000">
-            </div>
-            <div class="math-field">
-              <label for="calc-recovered">Recovered Deals / Mo</label>
-              <input type="number" id="calc-recovered" value="5" min="1" max="50" step="1">
-            </div>
+        <div class="math-results">
+          <div class="math-kpi bleed">
+            <div class="math-kpi-label">CRM Graveyard Bleed</div>
+            <div class="math-kpi-val" style="color: var(--red);" id="out-monthly-bleed">R 500,000 / mo</div>
+            <div class="math-kpi-sub"><span id="out-declined-units">25</span> declined buyers generating R0</div>
           </div>
 
-          <div class="math-results">
-            <div class="math-kpi bleed">
-              <div class="math-kpi-label">CRM Graveyard Bleed</div>
-              <div class="math-kpi-val" style="color: var(--red);" id="out-monthly-bleed">R 500,000 / mo</div>
-              <div class="math-kpi-sub"><span id="out-declined-units">25</span> declined buyers generating R0</div>
-            </div>
-
-            <div class="math-kpi gain">
-              <div class="math-kpi-label">Found Gross Profit</div>
-              <div class="math-kpi-val" style="color: var(--emerald);" id="out-recovered-rev">R 100,000 / mo</div>
-              <div class="math-kpi-sub">Just <span id="out-recovered-units">5</span> recovered units (<span id="out-annual-rev">R 1,200,000</span>/yr)</div>
-            </div>
+          <div class="math-kpi gain">
+            <div class="math-kpi-label">Recovered Gross Profit</div>
+            <div class="math-kpi-val" style="color: var(--emerald);" id="out-recovered-rev">R 100,000 / mo</div>
+            <div class="math-kpi-sub">Just <span id="out-recovered-units">5</span> recovered units (<span id="out-annual-rev">R 1,200,000</span>/yr)</div>
           </div>
-
-          <p style="font-family:'Inter',sans-serif; font-size: 13.5px; color: var(--text-body); line-height: 1.5; margin-top: 4px;">
-            Unlocking <strong style="color: var(--emerald);">found money</strong> from leads you already paid for — with <strong>zero capital risk</strong>.
-          </p>
         </div>
       </div>
     </div>
@@ -1111,227 +1282,190 @@
       <div class="s6-callout">
         "You cannot advertise your way out of a credit problem."
       </div>
-      <div class="s6-subnote">
-        Pouring more marketing budget into a 50% Fallout Bleed just burns cash.<br>
-        The fastest gross profit sits inside the turned-down buyers you already paid to bring through the door.
-      </div>
     </div>
   </div>
 
-  <!-- SLIDE 8: Financing Is Math & Risk, Not Magic (Script Block 9) -->
+  <!-- SLIDE 8: Financing Is Math & Risk, Not Magic -->
   <div class="slide" data-slide="8" data-title="Financing Is Math & Risk">
     <div class="custom-slide">
       <div class="slide-header">
         <span class="slide-kicker">THE CORE PHILOSOPHY</span>
         <h1 class="slide-title">Vehicle Financing Is Math &amp; Risk — Not Magic</h1>
-        <p class="slide-subtitle">
-          Bank underwriting isn't a mysterious secret locked inside banking halls. Every automated decline comes down to measurable math and behavioral risk rules.
-        </p>
       </div>
 
       <div class="grid-3">
-        <div class="card">
-          <span class="pill-tag">BANK INCENTIVE</span>
-          <div class="s7m-stat" style="color: var(--emerald);">R0 Profit</div>
-          <div class="s7m-card-title">Banks Want to Approve Cars</div>
-          <p class="s7m-card-copy">
-            Lenders earn zero interest when they decline your customer. Banks actively want more funded deals — their scorecards only reject applicants showing behavioral signs of default.
-          </p>
+        <div class="card vis-card">
+          <div class="vis-icon-box emerald">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="M5 6l7-3 7 3"/><path d="M4 10v11"/><path d="M20 10v11"/><path d="M8 14v3"/><path d="M12 14v3"/><path d="M16 14v3"/></svg>
+          </div>
+          <div class="vis-stat-hero" style="color: var(--emerald);">R0 Profit</div>
+          <div class="s7m-card-title">Banks Want Approvals</div>
+          <p class="vis-cue">Declines earn banks zero interest</p>
         </div>
 
-        <div class="card emerald">
-          <span class="pill-tag emerald">EXACT SCIENCE</span>
-          <div class="s7m-stat" style="color: #ffffff;">3 Factors</div>
-          <div class="s7m-card-title">Predictable Scorecard Triggers</div>
-          <p class="s7m-card-copy">
-            We narrowed down the exact variables Signio and major SA lenders test before signing off finance — turning "mystery declines" into a repeatable engineering checklist.
-          </p>
+        <div class="card emerald vis-card">
+          <div class="vis-icon-box emerald">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          </div>
+          <div class="vis-stat-hero" style="color: #ffffff;">3 Factors</div>
+          <div class="s7m-card-title">Predictable Checks</div>
+          <p class="vis-cue">Exact Signio scorecard rules</p>
         </div>
 
-        <div class="card">
-          <span class="pill-tag blue">DEALERSHIP EDGE</span>
-          <div class="s7m-stat" style="color: var(--blue);">Reversible</div>
-          <div class="s7m-card-title">Math Problems Can Be Fixed</div>
-          <p class="s7m-card-copy">
-            When a buyer has real income and genuine purchase intent, fixing the specific mathematical and conduct tripwires restores them to prime-grade approval readiness.
-          </p>
+        <div class="card vis-card">
+          <div class="vis-icon-box blue">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <div class="vis-stat-hero" style="color: var(--blue);">Reversible</div>
+          <div class="s7m-card-title">Math Can Be Fixed</div>
+          <p class="vis-cue">Real income + fixable tripwires</p>
         </div>
       </div>
 
       <div class="callout-banner">
-        Declined showroom leads aren't dead buyers — <strong>most simply failed a solvable math and risk check.</strong>
+        <strong>Solvable math</strong> — not dead leads.
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 9: The 3 Questions Every Bank Asks (Script Block 11) -->
+  <!-- SLIDE 9: The 3 Questions Every Bank Asks (Visual-First) -->
   <div class="slide" data-slide="9" data-title="The 3 Questions Every Bank Asks">
     <div class="custom-slide">
       <div class="slide-header">
         <span class="slide-kicker">DECODING THE BANK ALGORITHM</span>
-        <h1 class="slide-title">The 3 Simple Questions Every Bank Asks</h1>
-        <p class="slide-subtitle">
-          When a lender scores your customer on Signio, they aren't using mysterious code — their system is testing three plain questions. Fail even one, and the deal declines.
-        </p>
+        <h1 class="slide-title">The 3 Questions Every Bank Asks</h1>
       </div>
 
       <div class="grid-3">
-        <div class="card blue">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div class="q-num blue">1</div>
-            <div class="q-title">The Debt Question</div>
+        <div class="card blue vis-card">
+          <div class="vis-icon-box blue">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 12v4"/><path d="M12 18h.01"/></svg>
           </div>
-          <p class="q-quote">
-            "Does this person owe anyone money right now, and are they actually paying the people they owe on time — or are there unpaid accounts and old arrears hanging over their head?"
-          </p>
-          <div class="q-fail">
-            <strong>Tripwire:</strong> Even small forgotten arrears or un-updated settled accounts trigger instant bureau red lights.
-          </div>
+          <span class="pill-tag blue">1 · DEBT</span>
+          <div class="q-title">The Debt Question</div>
+          <p class="vis-cue">"Any unpaid arrears?"</p>
         </div>
 
-        <div class="card amber">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div class="q-num amber">2</div>
-            <div class="q-title">The Bread Question</div>
+        <div class="card amber vis-card">
+          <div class="vis-icon-box amber">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
           </div>
-          <p class="q-quote">
-            "After they've paid everyone they owe, do they have enough money left over to pay our vehicle installment every month and still buy bread for their family for the next 30 days?"
-          </p>
-          <div class="q-fail">
-            <strong>Tripwire:</strong> High Debt-to-Income commitments leave insufficient disposable surplus on paper.
-          </div>
+          <span class="pill-tag amber">2 · BREAD</span>
+          <div class="q-title">The Bread Question</div>
+          <p class="vis-cue">"Enough left after debt?"</p>
         </div>
 
-        <div class="card emerald">
-          <div style="display:flex; align-items:center; gap:12px;">
-            <div class="q-num emerald">3</div>
-            <div class="q-title">The Conduct Question</div>
+        <div class="card emerald vis-card">
+          <div class="vis-icon-box emerald">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
           </div>
-          <p class="q-quote">
-            "Day-to-day, how does this person actually live with their money? Are debit orders bouncing or living inside an overdraft with zero buffer — or do statements show responsible cash management?"
-          </p>
-          <div class="q-fail">
-            <strong>Tripwire:</strong> Unpaid debit orders and zero-buffer payday behavior signal immediate default risk.
-          </div>
+          <span class="pill-tag emerald">3 · CONDUCT</span>
+          <div class="q-title">The Conduct Question</div>
+          <p class="vis-cue">"Clean 90-day banking?"</p>
         </div>
       </div>
 
       <div class="callout-banner">
-        Simply put: CBF gets your declined buyers to <strong>live for 90 days as if they already own the vehicle</strong> — proving to banks they comfortably afford it.
+        <strong>90 days</strong> living as if they already own the car.
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 10: The Two Buckets (Script Block 10) -->
+  <!-- SLIDE 10: The Two Buckets (Visual Triage Split) -->
   <div class="slide" data-slide="10" data-title="The Two Buckets — Triage Architecture">
     <div class="custom-slide">
       <div class="slide-header">
-        <span class="slide-kicker">THE TWO BUCKETS · TRIAGE ARCHITECTURE</span>
+        <span class="slide-kicker">TRIAGE ARCHITECTURE</span>
         <h1 class="slide-title">Who We Rescue vs. Who We Decline</h1>
-        <p class="slide-subtitle">
-          Not every declined buyer can be saved. The first thing our underwriting desk does is split every file into two strict buckets — protecting your floor's time.
-        </p>
       </div>
 
       <div class="grid-2">
         <!-- Bucket 1: Unrecoverable -->
         <div class="card red">
           <div class="bucket-head">
-            <span class="pill-tag red">BUCKET 1 · TRULY UNRECOVERABLE</span>
-            <span class="bucket-action">Filtered Out Immediately</span>
+            <span class="pill-tag red">BUCKET 1 · UNRECOVERABLE</span>
+            <span class="bucket-action" style="color: var(--red);">Filtered Out</span>
           </div>
-          <ul class="check-list red">
-            <li>
-              <strong>Formal Debt Review (Section 86):</strong> Active statutory debt counselling legally bars any bank from granting new vehicle finance.
-            </li>
-            <li>
-              <strong>Active Administration Orders:</strong> Court-ordered administration locks the consumer out of new credit agreements.
-            </li>
-            <li>
-              <strong>Active Court Judgments:</strong> Open civil judgments with zero capital or capacity to settle.
-            </li>
-            <li>
-              <strong>Zero Verifiable Income:</strong> Without stable, traceable earnings, there is no legal mechanism to put them in a car today.
-            </li>
+          <ul class="vis-pills red">
+            <li>Formal Debt Review</li>
+            <li>Active Admin Orders</li>
+            <li>Active Court Judgments</li>
+            <li>No Verifiable Income</li>
           </ul>
-          <div class="q-fail" style="border-color: rgba(255,71,87,0.2);">
-            <strong>Hard Boundary:</strong> We do not touch Bucket 1, and we never waste your F&amp;I desk's time pretending we can.
-          </div>
         </div>
 
         <!-- Bucket 2: Recoverable -->
         <div class="card emerald">
           <div class="bucket-head">
-            <span class="pill-tag emerald">BUCKET 2 · RECOVERABLE PIPELINE</span>
-            <span class="bucket-action">70%–80% of Turn-Downs</span>
+            <span class="pill-tag emerald">BUCKET 2 · RECOVERABLE</span>
+            <span class="bucket-action" style="color: var(--emerald);">70%–80% of Declines</span>
           </div>
-          <ul class="check-list emerald">
-            <li>
-              <strong>Real, Employed Buyers:</strong> Confirmed, stable salaries and traceable bank deposits that support a vehicle tier.
-            </li>
-            <li>
-              <strong>Genuine Purchase Intent:</strong> Customers who already walked onto your lot, picked a car, and signed paperwork.
-            </li>
-            <li>
-              <strong>Tripped Automated Tripwires:</strong> Declined over solvable bureau flags, small arrears, DTI ratios, or 90-day statement conduct.
-            </li>
-            <li>
-              <strong>Our Exclusive Focus:</strong> Bucket 2 represents <strong>70% to 80%</strong> of your showroom declines — the <strong>only</strong> place we operate.
-            </li>
+          <ul class="vis-pills emerald">
+            <li>Employed Buyers</li>
+            <li>Ready to Buy</li>
+            <li>Fixable Bureau &amp; Conduct Flags</li>
+            <li>100% Bankable Scope</li>
           </ul>
-          <div class="q-fail q-fix" style="border-color: rgba(0,212,170,0.2);">
-            <strong>100% Bankable Focus:</strong> Every file we accept is mathematically viable for showroom delivery.
-          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 11: How CBF Fixes All 3 Gates -->
+  <!-- SLIDE 11: How CBF Fixes All 3 Gates (Visual Pipeline) -->
   <div class="slide" data-slide="11" data-title="How CBF Clears All 3 Bank Gates">
     <div class="custom-slide">
       <div class="slide-header">
         <span class="slide-kicker">THE CREDIT BUILDER FLOW ENGINE</span>
-        <h1 class="slide-title">Turning "Algorithm Declines" Into Green Approvals</h1>
-        <p class="slide-subtitle">
-          We fix the exact three checkpoints the banks test — transforming rejected applicants into clean, low-risk borrowers ready for Signio re-submission.
-        </p>
+        <h1 class="slide-title">Turning Declines Into Green Approvals</h1>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <span class="pill-tag blue">1 · CLEARING DEBT</span>
-          <div class="s7m-card-title">Arrears &amp; Bureau Sync</div>
-          <ul class="check-list emerald">
-            <li>Identify and settle small blocking arrears &amp; overdue accounts.</li>
-            <li>Obtain formal paid-up clearance letters and track the 30-day bureau update cycle.</li>
-            <li>Dispute outdated or unlawful adverse listings under NCA rights.</li>
-          </ul>
+      <div class="vis-pipeline">
+        <div class="card vis-card">
+          <div class="vis-icon-box blue">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <span class="pill-tag blue">1 · CLEAR ARREARS</span>
+          <div class="s7m-card-title">Bureau Sync</div>
+          <div class="vis-tag-list">
+            <div class="vis-tag-item">Settle blocking arrears</div>
+            <div class="vis-tag-item">Paid-up clearance letters</div>
+            <div class="vis-tag-item">30-day bureau update</div>
+          </div>
         </div>
 
-        <div class="card">
-          <span class="pill-tag amber">2 · FIXING THE BREAD BUFFER</span>
-          <div class="s7m-card-title">Affordability &amp; DTI Alignment</div>
-          <ul class="check-list emerald">
-            <li>Prioritize paying off high-installment short-term loans choking DTI capacity.</li>
-            <li>Rebalance monthly debt service so net income supports the vehicle installment.</li>
-            <li>Validate true disposable cash surplus against NCA thresholds.</li>
-          </ul>
+        <div class="vis-pipe-arrow">→</div>
+
+        <div class="card vis-card">
+          <div class="vis-icon-box amber">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <span class="pill-tag amber">2 · FIX AFFORDABILITY</span>
+          <div class="s7m-card-title">DTI Alignment</div>
+          <div class="vis-tag-list">
+            <div class="vis-tag-item">Clear short-term loans</div>
+            <div class="vis-tag-item">Free up monthly DTI</div>
+            <div class="vis-tag-item">Verify cash surplus</div>
+          </div>
         </div>
 
-        <div class="card emerald">
-          <span class="pill-tag emerald">3 · PROVING CONDUCT</span>
-          <div class="s7m-card-title">90-Day Statement Seasoning</div>
-          <ul class="check-list emerald">
-            <li>Eliminate bounced debit orders, unpaids, and overdraft reliance.</li>
-            <li>Coach buyers to retain a healthy monthly cash buffer (simulating the car payment).</li>
-            <li>Deliver 3 consecutive prime-grade bank statements back to your desk.</li>
-          </ul>
+        <div class="vis-pipe-arrow">→</div>
+
+        <div class="card emerald vis-card">
+          <div class="vis-icon-box emerald">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+          </div>
+          <span class="pill-tag emerald">3 · PROVE CONDUCT</span>
+          <div class="s7m-card-title">90-Day Seasoning</div>
+          <div class="vis-tag-list">
+            <div class="vis-tag-item">Zero bounced debits</div>
+            <div class="vis-tag-item">Retain monthly buffer</div>
+            <div class="vis-tag-item">3 prime-grade statements</div>
+          </div>
         </div>
       </div>
 
       <div class="callout-banner">
-        Result: When your F&amp;I re-submits on Signio, the bank sees <strong>clean bureau data, verified affordability, and 90 days of disciplined conduct.</strong>
+        Ready for <strong>Signio re-submission</strong> — clean bureau, verified DTI, 90-day conduct.
       </div>
     </div>
   </div>
@@ -1340,13 +1474,10 @@
   <div class="slide" data-slide="12" data-title="3 Recovery Timelines & Case Studies">
     <div class="custom-slide" style="padding: 26px 46px 78px;">
       <div class="slide-header" style="margin-bottom: 10px;">
-        <span class="slide-kicker">RECOVERY HORIZONS &amp; REAL CASE STUDIES</span>
+        <span class="slide-kicker">RECOVERY HORIZONS &amp; CASE STUDIES</span>
         <h1 class="slide-title" style="font-size: clamp(24px, 2.7vw, 36px); margin-bottom: 4px;">
           The 3 Lead Recovery Timelines
         </h1>
-        <p class="slide-subtitle" style="font-size: 14px;">
-          Every buyer you refer falls into one of three predictable timelines — managed 100% off-site by our desk.
-        </p>
       </div>
 
       <!-- Animated SVG Bell Curve -->
@@ -1408,7 +1539,7 @@
         </svg>
       </div>
 
-      <!-- 3 Category Case Study Pods Matching Script (Khumbuzile, Busi, Lawrence) -->
+      <!-- 3 Category Case Study Pods (Lehlogonolo, Thabile, Roderick) -->
       <div class="s11-pods-row">
         <!-- Category 3: Quick Wins -->
         <div class="s11-pod" style="border-color: var(--blue-border); background: var(--blue-bg);">
@@ -1416,12 +1547,12 @@
             <span class="s11-cat-label" style="color: var(--blue);">Cat 3 · Quick Wins</span>
             <span class="s11-pct" style="color: var(--blue);">~10%</span>
           </div>
-          <div class="s11-case-name">Case Study: Khumbuzile</div>
+          <div class="s11-case-name">Lehlogonolo</div>
           <p class="s11-case-detail">
-            Earned <strong>R25,000+/mo</strong> with flawless bank conduct, yet declined across all lenders over a 3-month overdue <strong>R300 MTN account</strong>. Only bottleneck was bureau reporting lag.
+            <strong>R25k+/mo</strong> · Blocked by R300 MTN arrears
           </p>
           <div class="s11-case-result" style="color: var(--blue);">
-            Settled R300 + 30d bureau sync → Day 45 Signio Approved
+            Cleared + 30d sync → Day 45 Approved
           </div>
         </div>
 
@@ -1431,12 +1562,12 @@
             <span class="s11-cat-label" style="color: var(--emerald);">Cat 2 · The Core</span>
             <span class="s11-pct" style="color: var(--emerald);">70%–80%</span>
           </div>
-          <div class="s11-case-name">Case Study: Busi</div>
+          <div class="s11-case-name">Thabile</div>
           <p class="s11-case-detail">
-            Substantial arrears plus <strong>unpaids &amp; overdraft</strong> gave near-zero approval odds. First 30 days cleared arrears; simultaneously coached 90 days of disciplined banking as if paying the installment.
+            <strong>Arrears + unpaids</strong> · Near-zero odds
           </p>
           <div class="s11-case-result" style="color: var(--emerald);">
-            Day 90 prime-grade statements → Re-applied &amp; Funded
+            30d clear + 90d conduct → Funded
           </div>
         </div>
 
@@ -1446,30 +1577,30 @@
             <span class="s11-cat-label" style="color: var(--amber);">Cat 1 · Deep Restructure</span>
             <span class="s11-pct" style="color: var(--amber);">10%–20%</span>
           </div>
-          <div class="s11-case-name">Case Study: Lawrence</div>
+          <div class="s11-case-name">Roderick</div>
           <p class="s11-case-detail">
-            <strong>Debt-to-Income over 80%</strong> of salary. First 60 days aggressively restructured &amp; paid down debt; next 90 days seasoned clean cash flow to prove affordability.
+            <strong>80%+ DTI</strong> · Over-indebted salary
           </p>
           <div class="s11-case-result" style="color: var(--amber);">
-            60d debt pay-down + 90d conduct → ~6 Months Delivered
+            60d pay-down + 90d conduct → Delivered
           </div>
         </div>
       </div>
 
       <div class="callout-banner" style="margin-top: 14px; padding: 12px 20px; font-size: 14.5px;">
-        Across <strong>Lawrence, Busi &amp; Khumbuzile</strong> — your dealership never had to wait or do any work. You sent the link, we managed the calendar, your floor banked the delivery.
+        <strong>Lehlogonolo · Thabile · Roderick</strong> — One link sent. Zero desk work. Banked delivery.
       </div>
     </div>
   </div>
 
   <!-- SLIDE 13: Client Results - Bureau Score Jumps (Original Canva Slide) -->
-  <div class="slide" data-slide="13" data-title="Verified Proof — Thabile Score Jumps & Delivery">
-    <img src="slides_img/slide_11.png" class="slide-img" alt="Client Results - Score Jumps (+78, +86) and Delivery">
+  <div class="slide" data-slide="13" data-title="Verified Proof — Lehlogonolo Score Jumps & Delivery">
+    <img src="slides_img/slide_11.png" class="slide-img" alt="Client Results - Lehlogonolo Score Jumps (+78, +86) and Delivery">
   </div>
 
   <!-- SLIDE 14: Client Results - VW Delivery & 620 Score (Original Canva Slide) -->
-  <div class="slide" data-slide="14" data-title="Verified Proof — VW Handover & 620+ Scores">
-    <img src="slides_img/slide_12.png" class="slide-img" alt="Client Results - 620 Credit Scores & VW Delivery">
+  <div class="slide" data-slide="14" data-title="Verified Proof — Thabile VW Handover & 620+ Scores">
+    <img src="slides_img/slide_12.png" class="slide-img" alt="Client Results - Thabile 620 Credit Scores & VW Delivery">
   </div>
 
   <!-- SLIDE 15: Client Results - Roderick Hennessy & 694 Score (Restored Canva Slide) -->
@@ -1477,40 +1608,44 @@
     <img src="slides_img/slide_13.png" class="slide-img" alt="Client Results - Roderick Delivery with Hennessy & 694 Score">
   </div>
 
-  <!-- SLIDE 16: Zero-Lift Desk Reality (Script Block 13) -->
+  <!-- SLIDE 16: Zero-Lift Desk Reality (Visual Relay) -->
   <div class="slide" data-slide="16" data-title="Zero-Lift Desk Reality">
     <div class="custom-slide">
       <div class="slide-header">
         <span class="slide-kicker">THE ZERO-LIFT WORKFLOW</span>
-        <h1 class="slide-title">Zero Admin. Zero Counseling. One Single Link.</h1>
-        <p class="slide-subtitle">
-          No more 45-minute file builds turning into unpaid therapy or dead leads rotting in your CRM. Your team performs one 10-second action — we handle the rest off-site.
-        </p>
+        <h1 class="slide-title">Zero Admin. Zero Counseling. One Link.</h1>
       </div>
 
-      <div class="grid-3">
-        <div class="card emerald">
-          <span class="flow-step-num" style="color: var(--emerald);">STEP 01 · YOUR DESK (10 SECONDS)</span>
-          <div class="flow-step-title">Send Your Referral Link</div>
-          <p class="flow-step-body">
-            When Signio returns a decline, your F&amp;I or sales exec simply sends your store's unique referral link to the customer via WhatsApp. <strong>That is literally all your team does.</strong>
-          </p>
+      <div class="vis-pipeline">
+        <div class="card emerald vis-card">
+          <div class="vis-icon-box emerald">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+          </div>
+          <span class="pill-tag emerald">STEP 01 · 10 SECONDS</span>
+          <div class="flow-step-title">Send Store Link</div>
+          <p class="vis-cue">WhatsApp referral on Signio decline</p>
         </div>
 
-        <div class="card">
-          <span class="flow-step-num" style="color: var(--blue);">STEP 02 · CBF OFF-SITE DESK</span>
-          <div class="flow-step-title">We Resolve Every Blocker</div>
-          <p class="flow-step-body">
-            From that second, our underwriting desk collects Section 11 POPIA consent, audits statements, clears arrears, and guides the buyer's 90-day rehabilitation — completely off-site.
-          </p>
+        <div class="vis-pipe-arrow">→</div>
+
+        <div class="card vis-card">
+          <div class="vis-icon-box blue">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </div>
+          <span class="pill-tag blue">STEP 02 · OFF-SITE</span>
+          <div class="flow-step-title">CBF Fixes Blockers</div>
+          <p class="vis-cue">POPIA, arrears, DTI &amp; 90d conduct</p>
         </div>
 
-        <div class="card emerald">
-          <span class="flow-step-num" style="color: var(--emerald);">STEP 03 · YOUR SHOWROOM</span>
+        <div class="vis-pipe-arrow">→</div>
+
+        <div class="card emerald vis-card">
+          <div class="vis-icon-box emerald">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <span class="pill-tag emerald">STEP 03 · SHOWROOM</span>
           <div class="flow-step-title">Re-Submit &amp; Deliver</div>
-          <p class="flow-step-body">
-            The next time your desk touches the file, the buyer returns with clean bureau records and prime-grade statements. You simply re-submit on Signio and deliver the vehicle.
-          </p>
+          <p class="vis-cue">Clean buyer back on your floor</p>
         </div>
       </div>
 
@@ -1520,224 +1655,172 @@
     </div>
   </div>
 
-  <!-- SLIDE 17: The 3 Decisions Anchor (Script Block 18) -->
+  <!-- SLIDE 17: The 3 Decisions Anchor (Big-Number Visual Cards) -->
   <div class="slide" data-slide="17" data-title="The 3 Decisions on the Table">
     <div class="custom-slide">
       <div class="slide-header">
-        <span class="slide-kicker">THE ONLY 3 REAL CHOICES TODAY</span>
-        <h1 class="slide-title">Look at the 3 Decisions on the Table</h1>
-        <p class="slide-subtitle">
-          Before daily showroom fires make the decision for you by default, compare the real downside and upside of all three options.
-        </p>
+        <span class="slide-kicker">THE ONLY 3 CHOICES</span>
+        <h1 class="slide-title">3 Decisions on the Table</h1>
       </div>
 
       <div class="grid-3">
         <!-- Decision 1 -->
-        <div class="card red">
+        <div class="card red vis-card">
           <span class="d-card-head" style="color: var(--red);">DECISION 1</span>
-          <div class="d-card-title">Choose Not to Work With Us</div>
-          <ul class="check-list red">
-            <li>Nothing changes on your floor.</li>
-            <li>Turned-down buyers continue walking out empty-handed.</li>
-            <li>Your store keeps forfeiting <strong id="d1-bleed">R 500,000</strong>/mo in retail gross to bank algorithms.</li>
-          </ul>
-          <div class="d-outcome red">
+          <div class="d-card-title">Do Nothing</div>
+          <div class="vis-stat-hero" style="color: var(--red);">-<span id="d1-bleed">R 500,000</span><span style="font-size: 16px; font-weight: 700;">/mo</span></div>
+          <div class="d-outcome red" style="width: 100%;">
             Guaranteed Bleed Continues
           </div>
         </div>
 
         <!-- Decision 2 -->
-        <div class="card">
+        <div class="card vis-card">
           <span class="d-card-head" style="color: var(--text-muted);">DECISION 2</span>
-          <div class="d-card-title">Test Us &amp; We Fall Flat</div>
-          <ul class="check-list dot">
-            <li>We take last week's declined files and fail to recover a single car.</li>
-            <li><strong>R0 upfront fees</strong> &amp; <strong>R0 monthly retainers</strong> paid.</li>
-            <li>Zero F&amp;I selling hours lost &amp; your bank relationships untouched.</li>
-          </ul>
-          <div class="d-outcome neutral">
-            Identical Downside: You Lose R0
+          <div class="d-card-title">Test Us &amp; We Fail</div>
+          <div class="vis-stat-hero" style="color: #ffffff;">R0 Lost</div>
+          <div class="d-outcome neutral" style="width: 100%;">
+            R0 Fees · R0 Retainers · Zero Risk
           </div>
         </div>
 
         <!-- Decision 3 -->
-        <div class="card emerald">
+        <div class="card emerald vis-card">
           <span class="d-card-head" style="color: var(--emerald);">DECISION 3</span>
-          <div class="d-card-title">It Works Like We Showed You</div>
-          <ul class="check-list emerald">
-            <li>Our underwriters clear blockers on the <strong id="d3-declined">25</strong> buyers banks declined.</li>
-            <li>We put just <strong id="d3-units">5</strong> extra banked deals over your curb/month.</li>
-            <li>You capture <strong id="d3-rev">R 100,000</strong>/mo in retained gross already written off as dead.</li>
-          </ul>
-          <div class="d-outcome emerald">
-            Pure Upside: Found Floor Profit
+          <div class="d-card-title">It Works</div>
+          <div class="vis-stat-hero" style="color: var(--emerald);">+<span id="d3-rev">R 100,000</span><span style="font-size: 16px; font-weight: 700;">/mo</span></div>
+          <div class="d-outcome emerald" style="width: 100%;">
+            <strong id="d3-units">5</strong> of <strong id="d3-declined">25</strong> Declined Buyers Banked
           </div>
         </div>
       </div>
 
       <div class="callout-banner">
-        Between Decision 1 and Decision 2, <strong>your downside is zero</strong> — why not make the call that actually has the upside for your floor?
+        <strong>Your downside is zero</strong> — only upside on the table.
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 18: The 30-Day Sandbox Pilot (Script Block 19) -->
-  <div class="slide" data-slide="18" data-title="The 30-Day Sandbox Pilot">
+  <!-- SLIDE 18: Performance-Based Partnership (Moved from Slide 21) -->
+  <div class="slide" data-slide="18" data-title="Performance-Based Partnership">
     <div class="custom-slide">
-      <div class="slide-header">
-        <span class="slide-kicker">ZERO-FRICTION NEXT STEP</span>
-        <h1 class="slide-title">Let's Prove It With a 30-Day Sandbox Pilot</h1>
-        <p class="slide-subtitle">
-          No complex multi-year contracts and no operational disruption. Prove the recovery math on leads you have already written off.
-        </p>
+      <div class="slide-header" style="margin-bottom: 24px;">
+        <h1 class="slide-title underline-title" style="margin-bottom: 6px;">PERFORMANCE-BASED PARTNERSHIP</h1>
       </div>
 
-      <div class="grid-3">
-        <div class="card">
-          <span class="flow-step-num" style="color: var(--blue);">01 · PULL DEAD FILES</span>
-          <div class="flow-step-title">Send 5 to 10 Declined Files</div>
-          <p class="flow-step-body">
-            Grab 5 to 10 turned-down Signio applications from last week — buyers who already walked off your lot and generated R0.
-          </p>
+      <div class="grid-2" style="align-items: start;">
+        <!-- Left Column: Visual Pricing Tiles -->
+        <div class="s18-pricing-stack">
+          <div class="s18-tier-box">
+            <div class="s18-tier-label">Vehicles Under R130,000</div>
+            <div class="s18-tier-val">R6,000 flat</div>
+          </div>
+
+          <div class="s18-tier-box">
+            <div class="s18-tier-label">Vehicles R130,000+</div>
+            <div class="s18-tier-val">5.0% retail</div>
+          </div>
+
+          <div class="s18-zero-strip">
+            R0 Upfront &nbsp;·&nbsp; R0 Retainers &nbsp;·&nbsp; R0 Risk
+          </div>
+
+          <div class="callout-banner" style="margin-top: 0; padding: 14px 18px; font-size: 14.5px;">
+            <strong>Pure Contingency:</strong> You only pay upon funded delivery.
+          </div>
         </div>
 
-        <div class="card">
-          <span class="flow-step-num" style="color: var(--amber);">02 · TRIAGE &amp; REHABILITATE</span>
-          <div class="flow-step-title">Off-Site Underwriting Track</div>
-          <p class="flow-step-body">
-            We immediately separate unrecoverables, onboard viable buyers onto their recovery track, and update your desk on progress.
-          </p>
-        </div>
+        <!-- Right Column: Dealership Benefits -->
+        <div class="s18-pricing-stack">
+          <div class="s18-benefit-row">
+            <div class="s18-benefit-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="s18-benefit-text">100% Risk-Free<span>Zero CAPEX · R0 if no delivery</span></div>
+          </div>
 
-        <div class="card emerald">
-          <span class="flow-step-num" style="color: var(--emerald);">03 · RISK-FREE PROOF</span>
-          <div class="flow-step-title">Deliver or Walk Away at R0</div>
-          <p class="flow-step-body">
-            If we don't produce clean, pre-approved buyers ready to take delivery from your floor, you walk away having spent <strong>zero Rand</strong>.
-          </p>
-        </div>
-      </div>
+          <div class="s18-benefit-row">
+            <div class="s18-benefit-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div class="s18-benefit-text">Exclusively Locked<span>Buyers return strictly to your floor</span></div>
+          </div>
 
-      <div class="callout-banner" style="font-size: clamp(16px, 1.45vw, 21px); padding: 22px 28px;">
-        Next Step Today: <strong>Can we grab 5 of last week's declined files off Signio so we can get started?</strong>
+          <div class="s18-benefit-row">
+            <div class="s18-benefit-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </div>
+            <div class="s18-benefit-text">Recover Dead Files<span>Turn Signio turn-downs into funded sales</span></div>
+          </div>
+
+          <div class="s18-benefit-row">
+            <div class="s18-benefit-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="s18-benefit-text">Zero F&amp;I Admin<span>10-second referral · We handle the rest</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 19: Any Questions? (New Slide) -->
+  <!-- SLIDE 19: Any Questions? -->
   <div class="slide" data-slide="19" data-title="Any Questions?">
     <div class="custom-slide">
-      <div class="card emerald" style="max-width: 820px; width: 100%; padding: 54px 48px; text-align: center; align-items: center; gap: 18px;">
+      <div class="card emerald" style="max-width: 760px; width: 100%; padding: 64px 48px; text-align: center; align-items: center; gap: 14px;">
         <span class="slide-kicker" style="margin-bottom: 0;">OPEN FLOOR</span>
-        <h1 class="slide-title" style="font-size: clamp(36px, 4.5vw, 58px); margin-bottom: 4px;">
+        <h1 class="slide-title" style="font-size: clamp(40px, 5vw, 64px); margin-bottom: 0;">
           Any Questions?
         </h1>
-        <p class="slide-subtitle" style="font-size: clamp(15px, 1.35vw, 19px); color: var(--text-body); max-width: 640px;">
-          Ask anything about our underwriting process, bank criteria, POPIA compliance, timelines, or how we plug into your F&amp;I desk.
-        </p>
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 20: Lead Exclusivity Guarantee (Moved after Any Questions) -->
+  <!-- SLIDE 20: Lead Exclusivity Guarantee (Visual Shield Cards) -->
   <div class="slide" data-slide="20" data-title="100% Lead Exclusivity Guarantee">
     <div class="custom-slide">
       <div class="slide-header">
         <span class="slide-kicker">LEAD SOVEREIGNTY &amp; PROTECTION</span>
-        <h1 class="slide-title">Locked Exclusively to Your Showroom Floor</h1>
-        <p class="slide-subtitle">
-          "What stops you from taking my rehabilitated buyer and selling them to the dealership down the road?"
-        </p>
+        <h1 class="slide-title">Locked Exclusively to Your Floor</h1>
       </div>
 
       <div class="grid-3">
-        <div class="card red">
-          <span class="pill-tag red">REPUTATION REALITY</span>
-          <div class="s7m-card-title">Poaching = Commercial Suicide</div>
-          <p class="s7m-card-copy">
-            In the South African motor industry, Dealer Principals and F&amp;Is talk every day. Flipping even one dealership's buyer to a competitor would get us blacklisted permanently within months.
-          </p>
+        <div class="card red vis-card">
+          <div class="vis-icon-box red">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></svg>
+          </div>
+          <span class="pill-tag red">REPUTATION</span>
+          <div class="s7m-card-title">Zero Poaching</div>
+          <p class="vis-cue">Flipping one buyer = industry blacklist</p>
         </div>
 
-        <div class="card">
-          <span class="pill-tag blue">LONG-TERM ECONOMICS</span>
-          <div class="s7m-card-title">3–5 Year Partner Math</div>
-          <p class="s7m-card-copy">
-            Rehabilitating 20, 30, or 50 of your declined buyers every year generates hundreds of thousands in clean repeat partnership revenue — vastly outperforming flipping a single deal.
-          </p>
+        <div class="card vis-card">
+          <div class="vis-icon-box blue">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <span class="pill-tag blue">ECONOMICS</span>
+          <div class="s7m-card-title">3–5 Yr Partner Math</div>
+          <p class="vis-cue">Repeat volume beats a single deal</p>
         </div>
 
-        <div class="card emerald">
-          <span class="pill-tag emerald">CONTRACTUAL LOCK</span>
+        <div class="card emerald vis-card">
+          <div class="vis-icon-box emerald">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </div>
+          <span class="pill-tag emerald">CONTRACT LOCK</span>
           <div class="s7m-card-title">Hardcoded Exclusivity</div>
-          <p class="s7m-card-copy">
-            Every referral link is tagged strictly to your dealership in our bilateral pilot agreement. <strong>We only win when that car drives off YOUR showroom floor.</strong>
-          </p>
+          <p class="vis-cue">Tagged strictly to your dealership</p>
         </div>
       </div>
 
       <div class="callout-banner">
-        Morals aside, <strong>pure economics &amp; written contract terms</strong> lock 100% of your rehabilitated buyers to your dealership.
+        <strong>Economics &amp; contract</strong> lock 100% of buyers to your showroom.
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 21: Performance-Based Partnership (Restored Original Closing Slide) -->
-  <div class="slide" data-slide="21" data-title="Performance-Based Partnership">
-    <div class="custom-slide">
-      <h1 class="underline-title" style="margin-bottom: 36px;">
-        PERFORMANCE-BASED PARTNERSHIP
-      </h1>
-
-      <div class="s14-grid">
-        <!-- Left Column: Pricing Structure -->
-        <div class="s14-col">
-          <h2>Pricing Structure:</h2>
-          <ul class="s14-list">
-            <li>
-              <strong>Vehicles Under R130,000:</strong><br>
-              <span class="s14-highlight" style="font-size: 20px; font-weight: 800;">R6,000 flat</span> handling fee per successfully recovered deal.
-            </li>
-            <li>
-              <strong>Vehicles R130,000 and Above:</strong><br>
-              <span class="s14-highlight" style="font-size: 20px; font-weight: 800;">5.0% of vehicle retail price</span> on successfully funded delivery.
-            </li>
-            <li>
-              <strong>Zero Retainers:</strong> No monthly subscriptions or hidden "platform fees".
-            </li>
-            <li>
-              <strong>Pure Contingency:</strong> We only earn when you successfully close and bank a deal from a CBF-recovered buyer.
-            </li>
-            <li>
-              <strong>Zero Risk Guarantee:</strong> If the customer does not take delivery of a car from your floor, you owe R0.
-            </li>
-          </ul>
-        </div>
-
-        <!-- Right Column: Dealership Benefits -->
-        <div class="s14-col">
-          <h2>Dealership Benefits:</h2>
-          <ul class="s14-list">
-            <li>
-              <strong>100% Risk-Free:</strong> No upfront capital expenditure (CAPEX) required. Risk-free entry into the system.
-            </li>
-            <li>
-              <strong>Exclusively Protected:</strong> Triple-lock commercial guarantee routing buyers strictly back to your showroom floor.
-            </li>
-            <li>
-              <strong>Recover "Lost" Revenue:</strong> Turn cold turn-downs and "failed-credit" files into bankable showroom deliveries.
-            </li>
-            <li>
-              <strong>Seamless Integration:</strong> Zero additional administrative burden for your F&amp;I team — 30 seconds to refer, we handle the rest off-site.
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 22: Thank You (Original Canva Slide) -->
-  <div class="slide" data-slide="22" data-title="Thank You — Volve Media">
+  <!-- SLIDE 21: Thank You (Original Canva Slide) -->
+  <div class="slide" data-slide="21" data-title="Thank You — Volve Media">
     <img src="slides_img/slide_15.png" class="slide-img" alt="Thank You - Volve Media Present by Kea">
   </div>
 
@@ -1758,8 +1841,7 @@
   <div class="progress-wrap">
     <div class="progress-bar" id="progressBar"></div>
   </div>
-  <div class="key-hint"><strong>[Space]</strong> / <strong>[→]</strong> Next &nbsp;|&nbsp; <strong>[G]</strong> Slides &nbsp;|&nbsp; <strong>[F]</strong> Fullscreen</div>
-  <button class="slide-indicator" id="slideIndicator" title="Open Slide Index [G]">01 / 22</button>
+  <button class="slide-indicator" id="slideIndicator" title="Open Slide Index [G]">01 / 21</button>
   <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next →</button>
 </div>
 
