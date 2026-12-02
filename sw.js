@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cbf-pitch-deck-v4.3-1';
+const CACHE_NAME = 'cbf-pitch-deck-v4.4-1';
 const ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,8 @@ const ASSETS = [
   './slides_img/slide_11.png',
   './slides_img/slide_12.png',
   './slides_img/slide_13.png',
-  './slides_img/slide_15.png'
+  './slides_img/slide_15.png',
+  './slides_img/cbf_precalc_app.png'
 ];
 
 self.addEventListener('install', (event) => {

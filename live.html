@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Credit Builder Flow — Dealership Presentation V4.3</title>
+<title>Credit Builder Flow — Dealership Presentation V4.4</title>
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='18' fill='none' stroke='%2300d4aa' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%2300d4aa'/%3E%3C/svg%3E">
@@ -779,20 +779,108 @@
   }
 
   .progress-wrap {
+    position: relative;
     flex: 1;
-    max-width: 380px;
-    height: 4px;
-    background: #222222;
-    border-radius: 4px;
+    max-width: 460px;
+    height: 28px;
+    display: flex;
+    align-items: center;
     margin: 0 20px;
+    cursor: pointer;
+    touch-action: none;
+  }
+
+  .progress-track {
+    position: relative;
+    width: 100%;
+    height: 7px;
+    background: #222226;
+    border-radius: 999px;
     overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: height 0.15s ease, border-color 0.15s ease;
+  }
+
+  .progress-wrap:hover .progress-track,
+  .progress-wrap.dragging .progress-track {
+    height: 10px;
+    border-color: rgba(0, 212, 170, 0.45);
   }
 
   .progress-bar {
     height: 100%;
-    background: var(--emerald);
-    border-radius: 4px;
-    transition: width 0.3s ease;
+    background: linear-gradient(90deg, #00b894, var(--emerald));
+    border-radius: 999px;
+    transition: width 0.25s ease;
+    pointer-events: none;
+  }
+
+  .progress-wrap.dragging .progress-bar {
+    transition: none;
+  }
+
+  .progress-tooltip {
+    position: absolute;
+    bottom: 34px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(12, 12, 16, 0.96);
+    border: 1px solid var(--emerald-border);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.12s ease;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
+    z-index: 1200;
+  }
+
+  .progress-wrap:hover .progress-tooltip,
+  .progress-wrap.dragging .progress-tooltip {
+    opacity: 1;
+  }
+
+  /* ── Slide 16 App Screenshot Frame ── */
+  .s16-app-frame {
+    width: 100%;
+    max-width: 920px;
+    margin-top: 16px;
+    background: #0b0d12;
+    border: 1px solid var(--emerald-border);
+    border-radius: 14px;
+    padding: 10px 12px 12px;
+    box-shadow: 0 12px 36px rgba(0, 212, 170, 0.08);
+  }
+
+  .s16-app-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--emerald);
+    letter-spacing: 0.4px;
+  }
+
+  .s16-app-bar span:last-child {
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+  }
+
+  .s16-app-img {
+    display: block;
+    width: 100%;
+    max-height: 295px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #ffffff;
   }
 
   .slide-indicator {
@@ -1176,8 +1264,8 @@
 <div class="deck-container" id="deck">
 
   <!-- SLIDE 1: Cover (Original Canva Slide) -->
-  <div class="slide" data-slide="1" data-title="Cover — Credit Builder Flow">
-    <img src="slides_img/slide_1.png" class="slide-img" alt="Credit Builder Flow Presentation Cover">
+  <div class="slide" data-slide="1" data-title="Cover — Volve Media / Credit Builder Flow">
+    <img src="slides_img/slide_1.png" class="slide-img" alt="Volve Media / Credit Builder Flow Presentation Cover">
   </div>
 
   <!-- SLIDE 2: ROI Calculations (Expanded Single Green Block) -->
@@ -1366,7 +1454,7 @@
       </div>
 
       <div class="callout-banner">
-        <strong>90 days</strong> living as if they already own the car.
+        <strong>90 days</strong> living as if they already qualify for financing.
       </div>
     </div>
   </div>
@@ -1390,7 +1478,7 @@
             <li>Formal Debt Review</li>
             <li>Active Admin Orders</li>
             <li>Active Court Judgments</li>
-            <li>No Verifiable Income</li>
+            <li>Longer Than 6 Months Process</li>
           </ul>
         </div>
 
@@ -1401,10 +1489,10 @@
             <span class="bucket-action" style="color: var(--emerald);">70%–80% of Declines</span>
           </div>
           <ul class="vis-pills emerald">
-            <li>Employed Buyers</li>
-            <li>Ready to Buy</li>
-            <li>Fixable Bureau &amp; Conduct Flags</li>
-            <li>100% Bankable Scope</li>
+            <li>1–6 Months Timeline</li>
+            <li>Missed Payments</li>
+            <li>Dirty Bank Statement</li>
+            <li>Behind on a Few Payments</li>
           </ul>
         </div>
       </div>
@@ -1485,11 +1573,11 @@
         <svg viewBox="0 0 1000 265" class="s11-svg" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="bellStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#60a5fa" />
-              <stop offset="35%" stop-color="#3b82f6" />
+              <stop offset="0%" stop-color="#ff4757" />
+              <stop offset="35%" stop-color="#ffa502" />
               <stop offset="50%" stop-color="#00d4aa" />
-              <stop offset="65%" stop-color="#ffa502" />
-              <stop offset="100%" stop-color="#ff4757" />
+              <stop offset="65%" stop-color="#3b82f6" />
+              <stop offset="100%" stop-color="#60a5fa" />
             </linearGradient>
 
             <linearGradient id="bellFill" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -1512,47 +1600,47 @@
 
           <line x1="40" y1="230" x2="960" y2="230" stroke="rgba(255,255,255,0.15)" stroke-width="1.5" />
 
-          <line class="bell-indicator-line" x1="240" y1="175" x2="240" y2="235" stroke="#3b82f6" stroke-dasharray="3 3" stroke-width="1.5" />
+          <line class="bell-indicator-line" x1="240" y1="175" x2="240" y2="235" stroke="#ffa502" stroke-dasharray="3 3" stroke-width="1.5" />
           <line class="bell-indicator-line" x1="500" y1="45" x2="500" y2="235" stroke="#00d4aa" stroke-dasharray="3 3" stroke-width="1.5" />
-          <line class="bell-indicator-line" x1="760" y1="175" x2="760" y2="235" stroke="#ffa502" stroke-dasharray="3 3" stroke-width="1.5" />
+          <line class="bell-indicator-line" x1="760" y1="175" x2="760" y2="235" stroke="#3b82f6" stroke-dasharray="3 3" stroke-width="1.5" />
 
           <circle r="4" fill="#ffffff" filter="url(#curveGlow)">
             <animateMotion dur="4s" repeatCount="indefinite" path="M 60 218 L 80 217 L 100 216 L 120 214 L 140 211 L 160 207 L 180 202 L 200 195 L 220 186 L 240 175 L 260 162 L 280 147 L 300 131 L 320 114 L 340 98 L 360 83 L 380 70 L 400 60 L 420 53 L 440 49 L 460 47 L 480 46 L 500 45 L 520 46 L 540 47 L 560 49 L 580 53 L 600 60 L 620 70 L 640 83 L 660 98 L 680 114 L 700 131 L 720 147 L 740 162 L 760 175 L 780 186 L 800 195 L 820 202 L 840 207 L 860 211 L 880 214 L 900 216 L 920 217 L 940 218" />
           </circle>
 
-          <circle cx="240" cy="175" r="12" fill="#3b82f6" class="bell-pulse-halo" />
-          <circle cx="240" cy="175" r="5" fill="none" stroke="#60a5fa" class="bell-radar-ring" />
-          <circle cx="240" cy="175" r="5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5" />
+          <circle cx="240" cy="175" r="12" fill="#ffa502" class="bell-pulse-halo" />
+          <circle cx="240" cy="175" r="5" fill="none" stroke="#fed330" class="bell-radar-ring" />
+          <circle cx="240" cy="175" r="5" fill="#ffa502" stroke="#ffffff" stroke-width="1.5" />
 
           <circle cx="500" cy="45" r="16" fill="#00d4aa" class="bell-pulse-halo" />
           <circle cx="500" cy="45" r="6" fill="none" stroke="#00d4aa" class="bell-radar-ring" />
           <circle cx="500" cy="45" r="6" fill="none" stroke="#55efc4" class="bell-radar-ring-delayed" />
           <circle cx="500" cy="45" r="7" fill="#00d4aa" stroke="#ffffff" stroke-width="2.5" />
 
-          <circle cx="760" cy="175" r="12" fill="#ffa502" class="bell-pulse-halo" />
-          <circle cx="760" cy="175" r="5" fill="none" stroke="#fed330" class="bell-radar-ring" />
-          <circle cx="760" cy="175" r="5" fill="#ffa502" stroke="#ffffff" stroke-width="1.5" />
+          <circle cx="760" cy="175" r="12" fill="#3b82f6" class="bell-pulse-halo" />
+          <circle cx="760" cy="175" r="5" fill="none" stroke="#60a5fa" class="bell-radar-ring" />
+          <circle cx="760" cy="175" r="5" fill="#3b82f6" stroke="#ffffff" stroke-width="1.5" />
 
-          <text x="240" y="254" text-anchor="middle" fill="#60a5fa" font-size="14" font-weight="800" font-family="'Montserrat', sans-serif">45 – 60 DAYS</text>
+          <text x="240" y="254" text-anchor="middle" fill="#ffa502" font-size="14" font-weight="800" font-family="'Montserrat', sans-serif">6 MONTHS+</text>
           <text x="500" y="254" text-anchor="middle" fill="#00d4aa" font-size="15" font-weight="900" font-family="'Montserrat', sans-serif">90 DAYS (THE CORE)</text>
-          <text x="760" y="254" text-anchor="middle" fill="#ffa502" font-size="14" font-weight="800" font-family="'Montserrat', sans-serif">6 MONTHS+</text>
+          <text x="760" y="254" text-anchor="middle" fill="#60a5fa" font-size="14" font-weight="800" font-family="'Montserrat', sans-serif">45 – 60 DAYS</text>
         </svg>
       </div>
 
-      <!-- 3 Category Case Study Pods (Lehlogonolo, Thabile, Roderick) -->
+      <!-- 3 Category Case Study Pods (Roderick, Thabile, Lehlogonolo) -->
       <div class="s11-pods-row">
-        <!-- Category 3: Quick Wins -->
-        <div class="s11-pod" style="border-color: var(--blue-border); background: var(--blue-bg);">
+        <!-- Category 1: Deep Restructuring -->
+        <div class="s11-pod" style="border-color: var(--amber-border); background: var(--amber-bg);">
           <div class="s11-pod-top">
-            <span class="s11-cat-label" style="color: var(--blue);">Cat 3 · Quick Wins</span>
-            <span class="s11-pct" style="color: var(--blue);">~10%</span>
+            <span class="s11-cat-label" style="color: var(--amber);">Cat 1 · Deep Restructure</span>
+            <span class="s11-pct" style="color: var(--amber);">10%–20%</span>
           </div>
-          <div class="s11-case-name">Lehlogonolo</div>
+          <div class="s11-case-name">Roderick</div>
           <p class="s11-case-detail">
-            <strong>R25k+/mo</strong> · Blocked by R300 MTN arrears
+            <strong>80%+ DTI</strong> · Over-indebted salary
           </p>
-          <div class="s11-case-result" style="color: var(--blue);">
-            Cleared + 30d sync → Day 45 Approved
+          <div class="s11-case-result" style="color: var(--amber);">
+            60d pay-down + 90d conduct → Delivered
           </div>
         </div>
 
@@ -1571,138 +1659,87 @@
           </div>
         </div>
 
-        <!-- Category 1: Deep Restructuring -->
-        <div class="s11-pod" style="border-color: var(--amber-border); background: var(--amber-bg);">
+        <!-- Category 3: Quick Wins -->
+        <div class="s11-pod" style="border-color: var(--blue-border); background: var(--blue-bg);">
           <div class="s11-pod-top">
-            <span class="s11-cat-label" style="color: var(--amber);">Cat 1 · Deep Restructure</span>
-            <span class="s11-pct" style="color: var(--amber);">10%–20%</span>
+            <span class="s11-cat-label" style="color: var(--blue);">Cat 3 · Quick Wins</span>
+            <span class="s11-pct" style="color: var(--blue);">~10%</span>
           </div>
-          <div class="s11-case-name">Roderick</div>
+          <div class="s11-case-name">Lehlogonolo</div>
           <p class="s11-case-detail">
-            <strong>80%+ DTI</strong> · Over-indebted salary
+            <strong>R25k+/mo</strong> · Blocked by R300 MTN arrears
           </p>
-          <div class="s11-case-result" style="color: var(--amber);">
-            60d pay-down + 90d conduct → Delivered
+          <div class="s11-case-result" style="color: var(--blue);">
+            Cleared + 30d sync → Day 45 Approved
           </div>
         </div>
       </div>
 
       <div class="callout-banner" style="margin-top: 14px; padding: 12px 20px; font-size: 14.5px;">
-        <strong>Lehlogonolo · Thabile · Roderick</strong> — One link sent. Zero desk work. Banked delivery.
+        <strong>Roderick · Thabile · Lehlogonolo</strong> — One link sent. Zero desk work. Banked delivery.
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 13: Client Results - Bureau Score Jumps (Original Canva Slide) -->
-  <div class="slide" data-slide="13" data-title="Verified Proof — Lehlogonolo Score Jumps & Delivery">
-    <img src="slides_img/slide_11.png" class="slide-img" alt="Client Results - Lehlogonolo Score Jumps (+78, +86) and Delivery">
+  <!-- SLIDE 13: Client Results - Roderick Hennessy & 694 Score -->
+  <div class="slide" data-slide="13" data-title="Verified Proof — Roderick Delivery & 694 Score">
+    <img src="slides_img/slide_13.png" class="slide-img" alt="Client Results - Roderick Delivery with Hennessy & 694 Score">
   </div>
 
-  <!-- SLIDE 14: Client Results - VW Delivery & 620 Score (Original Canva Slide) -->
+  <!-- SLIDE 14: Client Results - VW Delivery & 620 Score -->
   <div class="slide" data-slide="14" data-title="Verified Proof — Thabile VW Handover & 620+ Scores">
     <img src="slides_img/slide_12.png" class="slide-img" alt="Client Results - Thabile 620 Credit Scores & VW Delivery">
   </div>
 
-  <!-- SLIDE 15: Client Results - Roderick Hennessy & 694 Score (Restored Canva Slide) -->
-  <div class="slide" data-slide="15" data-title="Verified Proof — Roderick Delivery & 694 Score">
-    <img src="slides_img/slide_13.png" class="slide-img" alt="Client Results - Roderick Delivery with Hennessy & 694 Score">
+  <!-- SLIDE 15: Client Results - Lehlogonolo Bureau Score Jumps -->
+  <div class="slide" data-slide="15" data-title="Verified Proof — Lehlogonolo Score Jumps & Delivery">
+    <img src="slides_img/slide_11.png" class="slide-img" alt="Client Results - Lehlogonolo Score Jumps (+78, +86) and Delivery">
   </div>
 
-  <!-- SLIDE 16: Zero-Lift Desk Reality (Visual Relay) -->
+  <!-- SLIDE 16: Zero-Lift Desk Reality + App Pre-Calculation Screenshot -->
   <div class="slide" data-slide="16" data-title="Zero-Lift Desk Reality">
-    <div class="custom-slide">
-      <div class="slide-header">
+    <div class="custom-slide" style="padding: 22px 46px 76px;">
+      <div class="slide-header" style="margin-bottom: 14px;">
         <span class="slide-kicker">THE ZERO-LIFT WORKFLOW</span>
-        <h1 class="slide-title">Zero Admin. Zero Counseling. One Link.</h1>
+        <h1 class="slide-title" style="font-size: clamp(24px, 2.7vw, 36px); margin-bottom: 4px;">Zero Admin. Zero Counseling. One Link.</h1>
       </div>
 
-      <div class="vis-pipeline">
-        <div class="card emerald vis-card">
-          <div class="vis-icon-box emerald">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
-          </div>
+      <div class="vis-pipeline" style="max-width: 1060px;">
+        <div class="card emerald vis-card" style="padding: 16px 18px; gap: 8px;">
           <span class="pill-tag emerald">STEP 01 · 10 SECONDS</span>
-          <div class="flow-step-title">Send Store Link</div>
-          <p class="vis-cue">WhatsApp referral on Signio decline</p>
+          <div class="flow-step-title" style="font-size: 17px;">Send Store Link</div>
+          <p class="vis-cue" style="font-size: 13.5px;">WhatsApp referral on Signio decline</p>
         </div>
 
-        <div class="vis-pipe-arrow">→</div>
+        <div class="vis-pipe-arrow" style="font-size: 22px;">→</div>
 
-        <div class="card vis-card">
-          <div class="vis-icon-box blue">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          </div>
+        <div class="card vis-card" style="padding: 16px 18px; gap: 8px;">
           <span class="pill-tag blue">STEP 02 · OFF-SITE</span>
-          <div class="flow-step-title">CBF Fixes Blockers</div>
-          <p class="vis-cue">POPIA, arrears, DTI &amp; 90d conduct</p>
+          <div class="flow-step-title" style="font-size: 17px;">CBF Fixes &amp; Pre-Calculates</div>
+          <p class="vis-cue" style="font-size: 13.5px;">Arrears, DTI &amp; 90d conduct cleared</p>
         </div>
 
-        <div class="vis-pipe-arrow">→</div>
+        <div class="vis-pipe-arrow" style="font-size: 22px;">→</div>
 
-        <div class="card emerald vis-card">
-          <div class="vis-icon-box emerald">
-            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-          </div>
+        <div class="card emerald vis-card" style="padding: 16px 18px; gap: 8px;">
           <span class="pill-tag emerald">STEP 03 · SHOWROOM</span>
-          <div class="flow-step-title">Re-Submit &amp; Deliver</div>
-          <p class="vis-cue">Clean buyer back on your floor</p>
+          <div class="flow-step-title" style="font-size: 17px;">Plug Numbers &amp; Deliver</div>
+          <p class="vis-cue" style="font-size: 13.5px;">Pre-structured deal ready for Signio</p>
         </div>
       </div>
 
-      <div class="callout-banner" style="font-size: clamp(17px, 1.5vw, 22px);">
-        <strong>Send a link &nbsp;→&nbsp; Take the approval &nbsp;→&nbsp; Deliver the vehicle.</strong>
+      <div class="s16-app-frame">
+        <div class="s16-app-bar">
+          <span>CREDIT BUILDER FLOW APP · PRE-CALCULATED DEAL STRUCTURE</span>
+          <span>Installment, CTI, DTI &amp; Surplus verified before F&amp;I resubmits</span>
+        </div>
+        <img src="slides_img/cbf_precalc_app.png" class="s16-app-img" alt="Credit Builder Flow App Deal Pre-Calculation Screenshot">
       </div>
     </div>
   </div>
 
-  <!-- SLIDE 17: The 3 Decisions Anchor (Big-Number Visual Cards) -->
-  <div class="slide" data-slide="17" data-title="The 3 Decisions on the Table">
-    <div class="custom-slide">
-      <div class="slide-header">
-        <span class="slide-kicker">THE ONLY 3 CHOICES</span>
-        <h1 class="slide-title">3 Decisions on the Table</h1>
-      </div>
-
-      <div class="grid-3">
-        <!-- Decision 1 -->
-        <div class="card red vis-card">
-          <span class="d-card-head" style="color: var(--red);">DECISION 1</span>
-          <div class="d-card-title">Do Nothing</div>
-          <div class="vis-stat-hero" style="color: var(--red);">-<span id="d1-bleed">R 500,000</span><span style="font-size: 16px; font-weight: 700;">/mo</span></div>
-          <div class="d-outcome red" style="width: 100%;">
-            Guaranteed Bleed Continues
-          </div>
-        </div>
-
-        <!-- Decision 2 -->
-        <div class="card vis-card">
-          <span class="d-card-head" style="color: var(--text-muted);">DECISION 2</span>
-          <div class="d-card-title">Test Us &amp; We Fail</div>
-          <div class="vis-stat-hero" style="color: #ffffff;">R0 Lost</div>
-          <div class="d-outcome neutral" style="width: 100%;">
-            R0 Fees · R0 Retainers · Zero Risk
-          </div>
-        </div>
-
-        <!-- Decision 3 -->
-        <div class="card emerald vis-card">
-          <span class="d-card-head" style="color: var(--emerald);">DECISION 3</span>
-          <div class="d-card-title">It Works</div>
-          <div class="vis-stat-hero" style="color: var(--emerald);">+<span id="d3-rev">R 100,000</span><span style="font-size: 16px; font-weight: 700;">/mo</span></div>
-          <div class="d-outcome emerald" style="width: 100%;">
-            <strong id="d3-units">5</strong> of <strong id="d3-declined">25</strong> Declined Buyers Banked
-          </div>
-        </div>
-      </div>
-
-      <div class="callout-banner">
-        <strong>Your downside is zero</strong> — only upside on the table.
-      </div>
-    </div>
-  </div>
-
-  <!-- SLIDE 18: Performance-Based Partnership (Moved from Slide 21) -->
-  <div class="slide" data-slide="18" data-title="Performance-Based Partnership">
+  <!-- SLIDE 17: Performance-Based Partnership (Flat R6,000 Only) -->
+  <div class="slide" data-slide="17" data-title="Performance-Based Partnership">
     <div class="custom-slide">
       <div class="slide-header" style="margin-bottom: 24px;">
         <h1 class="slide-title underline-title" style="margin-bottom: 6px;">PERFORMANCE-BASED PARTNERSHIP</h1>
@@ -1711,14 +1748,12 @@
       <div class="grid-2" style="align-items: start;">
         <!-- Left Column: Visual Pricing Tiles -->
         <div class="s18-pricing-stack">
-          <div class="s18-tier-box">
-            <div class="s18-tier-label">Vehicles Under R130,000</div>
-            <div class="s18-tier-val">R6,000 flat</div>
-          </div>
-
-          <div class="s18-tier-box">
-            <div class="s18-tier-label">Vehicles R130,000+</div>
-            <div class="s18-tier-val">5.0% retail</div>
+          <div class="s18-tier-box" style="padding: 28px 24px;">
+            <div>
+              <div class="s18-tier-label" style="font-size: 15px; color: #ffffff; margin-bottom: 4px;">Per Completed Recovery Deal</div>
+              <div style="font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text-muted);">One simple flat fee across all vehicles</div>
+            </div>
+            <div class="s18-tier-val" style="font-size: 34px;">R6,000 flat</div>
           </div>
 
           <div class="s18-zero-strip">
@@ -1760,6 +1795,52 @@
             <div class="s18-benefit-text">Zero F&amp;I Admin<span>10-second referral · We handle the rest</span></div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 18: The 3 Decisions Anchor (Big-Number Visual Cards) -->
+  <div class="slide" data-slide="18" data-title="The 3 Decisions on the Table">
+    <div class="custom-slide">
+      <div class="slide-header">
+        <span class="slide-kicker">THE ONLY 3 CHOICES</span>
+        <h1 class="slide-title">3 Decisions on the Table</h1>
+      </div>
+
+      <div class="grid-3">
+        <!-- Decision 1 -->
+        <div class="card red vis-card">
+          <span class="d-card-head" style="color: var(--red);">DECISION 1</span>
+          <div class="d-card-title">Do Nothing</div>
+          <div class="vis-stat-hero" style="color: var(--red);">-<span id="d1-bleed">R 500,000</span><span style="font-size: 16px; font-weight: 700;">/mo</span></div>
+          <div class="d-outcome red" style="width: 100%;">
+            Guaranteed Bleed Continues
+          </div>
+        </div>
+
+        <!-- Decision 2 -->
+        <div class="card vis-card">
+          <span class="d-card-head" style="color: var(--text-muted);">DECISION 2</span>
+          <div class="d-card-title">Test Us &amp; We Fail</div>
+          <div class="vis-stat-hero" style="color: #ffffff;">R0 Lost</div>
+          <div class="d-outcome neutral" style="width: 100%;">
+            R0 Fees · R0 Retainers · Zero Risk
+          </div>
+        </div>
+
+        <!-- Decision 3 -->
+        <div class="card emerald vis-card">
+          <span class="d-card-head" style="color: var(--emerald);">DECISION 3</span>
+          <div class="d-card-title">It Works</div>
+          <div class="vis-stat-hero" style="color: var(--emerald);">+<span id="d3-rev">R 100,000</span><span style="font-size: 16px; font-weight: 700;">/mo</span></div>
+          <div class="d-outcome emerald" style="width: 100%;">
+            <strong id="d3-units">5</strong> of <strong id="d3-declined">25</strong> Declined Buyers Banked
+          </div>
+        </div>
+      </div>
+
+      <div class="callout-banner">
+        <strong>Your downside is zero</strong> — only upside on the table.
       </div>
     </div>
   </div>
@@ -1820,8 +1901,8 @@
   </div>
 
   <!-- SLIDE 21: Thank You (Original Canva Slide) -->
-  <div class="slide" data-slide="21" data-title="Thank You — Volve Media">
-    <img src="slides_img/slide_15.png" class="slide-img" alt="Thank You - Volve Media Present by Kea">
+  <div class="slide" data-slide="21" data-title="Thank You — Volve Media / Credit Builder Flow">
+    <img src="slides_img/slide_15.png" class="slide-img" alt="Thank You - Volve Media / Credit Builder Flow Present by Kea">
   </div>
 
 </div>
@@ -1838,8 +1919,11 @@
 <!-- ── Navigation Bar ── -->
 <div class="nav-bar">
   <button class="nav-btn" id="prevBtn" onclick="navigate(-1)">← Previous</button>
-  <div class="progress-wrap">
-    <div class="progress-bar" id="progressBar"></div>
+  <div class="progress-wrap" id="progressWrap" title="Click or drag anywhere to jump to a slide">
+    <div class="progress-track">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    <div class="progress-tooltip" id="progressTooltip">Slide 01</div>
   </div>
   <button class="slide-indicator" id="slideIndicator" title="Open Slide Index [G]">01 / 21</button>
   <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next →</button>
@@ -1930,6 +2014,55 @@
     input.addEventListener('input', updateDestinationMath);
   });
   updateDestinationMath();
+
+  // Click & Drag Scrubbing on Green Progress Bar
+  const progressWrap = document.getElementById('progressWrap');
+  const progressTooltip = document.getElementById('progressTooltip');
+  let isScrubbing = false;
+
+  function getSlideIndexFromPointer(clientX) {
+    const rect = progressWrap.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(0.9999, (clientX - rect.left) / rect.width));
+    return {
+      idx: Math.floor(ratio * totalSlides),
+      pct: ratio * 100
+    };
+  }
+
+  function updateProgressTooltip(clientX) {
+    const { idx, pct } = getSlideIndexFromPointer(clientX);
+    const num = (idx + 1).toString().padStart(2, '0');
+    const title = slides[idx].getAttribute('data-title') || `Slide ${num}`;
+    progressTooltip.textContent = `Slide ${num} · ${title}`;
+    progressTooltip.style.left = Math.max(10, Math.min(90, pct)) + '%';
+  }
+
+  function jumpToPointer(clientX) {
+    const { idx } = getSlideIndexFromPointer(clientX);
+    currentSlide = idx;
+    showSlide(currentSlide);
+    updateProgressTooltip(clientX);
+  }
+
+  progressWrap.addEventListener('pointerdown', (e) => {
+    isScrubbing = true;
+    progressWrap.classList.add('dragging');
+    progressWrap.setPointerCapture(e.pointerId);
+    jumpToPointer(e.clientX);
+  });
+
+  progressWrap.addEventListener('pointermove', (e) => {
+    updateProgressTooltip(e.clientX);
+    if (isScrubbing) jumpToPointer(e.clientX);
+  });
+
+  const endScrub = () => {
+    if (!isScrubbing) return;
+    isScrubbing = false;
+    progressWrap.classList.remove('dragging');
+  };
+  progressWrap.addEventListener('pointerup', endScrub);
+  progressWrap.addEventListener('pointercancel', endScrub);
 
   // Slide Index Triggers
   document.getElementById('slideIndicator').addEventListener('click', () => toggleIndex());
