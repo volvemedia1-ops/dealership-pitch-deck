@@ -2003,7 +2003,7 @@
     document.getElementById('out-recovered-rev').textContent = formatRand(recoveredRev) + ' / mo';
     document.getElementById('out-annual-rev').textContent = formatRand(annualRev);
 
-    // Sync Slide 17 (The 3 Decisions)
+    // Sync Slide 18 (The 3 Decisions)
     document.getElementById('d1-bleed').textContent = formatRand(monthlyBleed);
     document.getElementById('d3-declined').textContent = declinedUnits;
     document.getElementById('d3-units').textContent = recovered;
@@ -2135,6 +2135,44 @@
       navigate(diff > 0 ? 1 : -1);
     }
   }, { passive: true });
+
+  // Live Cockpit -> Pitch Deck Sync (BroadcastChannel + postMessage)
+  function applySyncedPayload(msg) {
+    if (!msg || typeof msg !== 'object') return;
+    if (msg.type === 'cbf-sync-slide' && typeof msg.slide === 'number') {
+      const targetIdx = Math.max(0, Math.min(totalSlides - 1, Math.round(msg.slide) - 1));
+      if (targetIdx !== currentSlide) {
+        currentSlide = targetIdx;
+        showSlide(currentSlide);
+      }
+    } else if (msg.type === 'cbf-sync-math') {
+      if (msg.monthlyApps !== undefined) calcApps.value = msg.monthlyApps;
+      if (msg.declineRate !== undefined) calcDecline.value = msg.declineRate;
+      if (msg.avgMargin !== undefined) calcMargin.value = msg.avgMargin;
+      if (msg.recoveredUnits !== undefined) calcRecovered.value = msg.recoveredUnits;
+      updateDestinationMath();
+    } else if (msg.type === 'cbf-ping') {
+      try {
+        if (window._cbfSyncChannel) {
+          window._cbfSyncChannel.postMessage({ type: 'cbf-pong', slide: currentSlide + 1 });
+        }
+      } catch (e) {}
+    }
+  }
+
+  try {
+    if ('BroadcastChannel' in window) {
+      window._cbfSyncChannel = new BroadcastChannel('cbf_dealership_sync');
+      window._cbfSyncChannel.addEventListener('message', (e) => applySyncedPayload(e.data));
+      window._cbfSyncChannel.postMessage({ type: 'cbf-pong', slide: currentSlide + 1 });
+    }
+  } catch (e) {}
+
+  window.addEventListener('message', (e) => {
+    if (e.origin === window.location.origin || e.origin === 'null') {
+      applySyncedPayload(e.data);
+    }
+  });
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {
