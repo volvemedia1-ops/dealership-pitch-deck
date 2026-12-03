@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cbf-pitch-deck-v4.4-3';
+const CACHE_NAME = 'cbf-pitch-deck-v4.4-2';
 const ASSETS = [
   './',
   './index.html',
