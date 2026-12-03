@@ -1305,9 +1305,9 @@
           </div>
 
           <div class="math-kpi gain">
-            <div class="math-kpi-label">Recovered Gross Profit</div>
-            <div class="math-kpi-val" style="color: var(--emerald);" id="out-recovered-rev">R 100,000 / mo</div>
-            <div class="math-kpi-sub">Just <span id="out-recovered-units">5</span> recovered units (<span id="out-annual-rev">R 1,200,000</span>/yr)</div>
+            <div class="math-kpi-label">Net Recovered Profit (After R6k Fee)</div>
+            <div class="math-kpi-val" style="color: var(--emerald);" id="out-recovered-rev">R 70,000 / mo</div>
+            <div class="math-kpi-sub"><span id="out-recovered-units">5</span> recovered units (<span id="out-gross-rev">R 100,000</span> gross − <span id="out-cbf-fee">R 30,000</span> CBF fee · <span id="out-annual-rev">R 840,000</span>/yr)</div>
           </div>
         </div>
       </div>
@@ -1994,16 +1994,20 @@
 
     const declinedUnits = Math.round(apps * (declinePct / 100));
     const monthlyBleed = declinedUnits * margin;
-    const recoveredRev = recovered * margin;
+    const grossRecoveredRev = recovered * margin;
+    const cbfFee = recovered * 6000;
+    const recoveredRev = recovered * Math.max(0, margin - 6000);
     const annualRev = recoveredRev * 12;
 
     document.getElementById('out-declined-units').textContent = declinedUnits;
     document.getElementById('out-monthly-bleed').textContent = formatRand(monthlyBleed) + ' / mo';
     document.getElementById('out-recovered-units').textContent = recovered;
+    document.getElementById('out-gross-rev').textContent = formatRand(grossRecoveredRev);
+    document.getElementById('out-cbf-fee').textContent = formatRand(cbfFee);
     document.getElementById('out-recovered-rev').textContent = formatRand(recoveredRev) + ' / mo';
     document.getElementById('out-annual-rev').textContent = formatRand(annualRev);
 
-    // Sync Slide 17 (The 3 Decisions)
+    // Sync Slide 18 (The 3 Decisions)
     document.getElementById('d1-bleed').textContent = formatRand(monthlyBleed);
     document.getElementById('d3-declined').textContent = declinedUnits;
     document.getElementById('d3-units').textContent = recovered;
